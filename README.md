@@ -31,9 +31,9 @@ The technical evidence for these findings is distributed across a comprehensive 
 | **Unauthenticated SQL Injection**<br>*(Endpoint: get_doctor.php)* | **Critical** | *Pending* | • [**PDF Report (Page 2)**](Syntropy_Security_HMS_Report_Final.pdf) |
 | **Admin Authentication Bypass (SQLi)**<br>*(Endpoint: Admin Login)* | **Critical** | *Pending* | • [**PDF Report (Page 7)**](Syntropy_Security_HMS_Report_Final.pdf) |
 | **Broken Access Control (RBAC)**<br>*(Patient to Admin Escalation)* | **Critical** | *Pending* | • [**Exploit Code (RBAC_Privilege_Escalation.txt)**](RBAC_Privilege_Escalation.txt) |
-| **Cross-Site Request Forgery (CSRF)**<br>*(Privileged Account Creation)* | **High** | *Pending* | • [**Exploit Code (CSRF_Add_Doctor.txt)**](CSRF_Add_Doctor.txt)<br>• [**Video Demonstration**](https://youtu.be/jP3iIFMMA_0) |
-| **Insecure Direct Object Reference (IDOR)**<br>*(Access to Patient Records)* | **High** | *Pending* | • [**PDF Report (Page 2)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/Zmdcmx_cXH0) |
-| **Stored Cross-Site Scripting (XSS)**<br>*(Account Takeover)* | **High** | *Pending* | • [**PDF Report (Page 6)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/1Jg05Dsp1NA) |
+| **Cross-Site Request Forgery (CSRF)**<br>*(Privileged Account Creation)* | **High** | **CVE-2025-70062** | • [**Exploit Code (CSRF_Add_Doctor.txt)**](CSRF_Add_Doctor.txt)<br>• [**Video Demonstration**](https://youtu.be/jP3iIFMMA_0) |
+| **Insecure Direct Object Reference (IDOR)**<br>*(Access to Patient Records)* | **High** | **CVE-2025-70063** | • [**PDF Report (Page 2)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/Zmdcmx_cXH0) |
+| **Stored Cross-Site Scripting (XSS)**<br>*(Account Takeover)* | **High** | **CVE-2025-70064** | • [**PDF Report (Page 6)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/1Jg05Dsp1NA) |
 
 ## 3. Technical Analysis
 ### 3.1 SQL Injection (CWE-89)
