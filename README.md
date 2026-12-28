@@ -1,11 +1,17 @@
 <div align="center">
 
-# Security Advisory: Multiple Critical Vulnerabilities in PHPGurukul Hospital Management System v4.0
+<h1>Security Advisory: Multiple Critical Vulnerabilities in PHPGurukul Hospital Management System v4.0</h1>
 
-[[https://img.shields.io/badge/Packet%20Storm-Advisory%20Published-blue]](https://packetstorm.news/files/id/213711)
-[https://img.shields.io/badge/Severity-Critical-red]
-[https://img.shields.io/badge/CVEs%20Assigned-5-black]
-[https://img.shields.io/badge/Status-Unpatched%20(0--Day]-orange)
+<p>
+  <a href="https://packetstorm.news/files/id/213711"><img src="https://img.shields.io/badge/Packet_Storm-Advisory_Published-blue" alt="Packet Storm" /></a>
+  <img src="https://img.shields.io/badge/Severity-Critical-red" alt="Severity" />
+  <img src="https://img.shields.io/badge/CVEs_Assigned-5-black" alt="CVEs Assigned" />
+  <img src="https://img.shields.io/badge/Status-Unpatched_%280--Day%29-orange" alt="Status" />
+</p>
+
+<p><em>"Featured Publication: Jan 2026" — Packet Storm Security</em></p>
+
+</div>
 
 > **"Featured Publication: Jan 2026"** — *Packet Storm Security*
 
