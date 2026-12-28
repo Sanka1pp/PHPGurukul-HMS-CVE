@@ -1,69 +1,62 @@
 <div align="center">
-   
-# Security Advisory: Multiple Critical Vulnerabilities in PHPGurukul Hospital Management System
 
-[![Packet Storm](https://img.shields.io/badge/Packet%20Storm-Advisory%20Published-blue?logo=security&logoColor=white)](https://packetstorm.news/files/id/213711)
-![Severity](https://img.shields.io/badge/Severity-Critical-red)
-![Status](https://img.shields.io/badge/Status-Unpatched%20(0--Day)-orange)
+# Security Advisory: Multiple Critical Vulnerabilities in PHPGurukul Hospital Management System v4.0
 
-> **"Featured Publication: Jan 2026" — Packet Storm Security"**
+[[https://img.shields.io/badge/Packet%20Storm-Advisory%20Published-blue]](https://packetstorm.news/files/id/213711)
+[https://img.shields.io/badge/Severity-Critical-red]
+[https://img.shields.io/badge/CVEs%20Assigned-5-black]
+[https://img.shields.io/badge/Status-Unpatched%20(0--Day]-orange)
+
+> **"Featured Publication: Jan 2026"** — *Packet Storm Security*
+
 </div>
 
-| **Advisory Property** | **Details** |
+| Advisory Property | Details |
 | :--- | :--- |
 | **Vendor** | PHPGurukul |
 | **Product** | Hospital Management System (HMS) |
-| **Version** | 4.0 |
-| **Vulnerability Count** | 6 |
+| **Affected Version** | 4.0 |
+| **Assigned CVEs** | `CVE-2025-70062`, `CVE-2025-70063`, `CVE-2025-70064`, `CVE-2026-26495`, `CVE-2026-26497` |
 | **Status** | Unpatched (0-Day) |
-| **Date** | January 2026 |
+| **Disclosure Date** | January 2026 (Updated December 2026) |
+| **Discoverer** | Sankalp Devidas Hanwate (Syntropy Security) |
 
 ## 1. Executive Summary
-Syntropy Security has identified six (3 Critical + 3 High) security vulnerabilities in the PHPGurukul Hospital Management System v4.0. These vulnerabilities fundamentally compromise the confidentiality, integrity, and availability of the application. The flaws allow unauthenticated remote attackers to extract the complete database, bypass administrative authentication mechanisms, and access Protected Health Information (PHI) of patients.
+Syntropy Security identified six (3 Critical, 3 High) vulnerabilities in PHPGurukul Hospital Management System v4.0, resulting in five new CVE assignments and one confirmed duplicate of an existing flaw. Together, these vulnerabilities allow unauthenticated remote attackers to bypass administrative authentication, dump the underlying database, access confidential Protected Health Information (PHI) across patient accounts, and achieve full administrative takeover.
 
-Due to the severity of these findings (including Remote Account Takeover and Full Database Disclosure), immediate remediation is recommended.
+Because no vendor patch has been released, immediate compensating controls or decommissioning of exposed instances is recommended.
 
-## 2. Vulnerability Index and Proof of Concept
-The technical evidence for these findings is distributed across a comprehensive PDF report, specific exploit scripts, and video demonstrations.
+## 2. Vulnerability Index & Proof of Concept
 
-| Vulnerability Type | Severity | CVE ID | Proof Artifacts & Documentation |
-| :--- | :--- | :--- | :--- |
-| **Unauthenticated SQL Injection**<br>*(Endpoint: get_doctor.php)* | **Critical** | *Pending* | • [**PDF Report (Page 2)**](Syntropy_Security_HMS_Report_Final.pdf) |
-| **Admin Authentication Bypass (SQLi)**<br>*(Endpoint: Admin Login)* | **Critical** | *Pending* | • [**PDF Report (Page 7)**](Syntropy_Security_HMS_Report_Final.pdf) |
-| **Broken Access Control (RBAC)**<br>*(Patient to Admin Escalation)* | **Critical** | *Pending* | • [**Exploit Code (RBAC_Privilege_Escalation.txt)**](RBAC_Privilege_Escalation.txt) |
-| **Cross-Site Request Forgery (CSRF)**<br>*(Privileged Account Creation)* | **High** | **CVE-2025-70062** | • [**Exploit Code (CSRF_Add_Doctor.txt)**](CSRF_Add_Doctor.txt)<br>• [**Video Demonstration**](https://youtu.be/jP3iIFMMA_0) |
-| **Insecure Direct Object Reference (IDOR)**<br>*(Access to Patient Records)* | **High** | **CVE-2025-70063** | • [**PDF Report (Page 2)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/Zmdcmx_cXH0) |
-| **Stored Cross-Site Scripting (XSS)**<br>*(Account Takeover)* | **High** | **CVE-2025-70064** | • [**PDF Report (Page 6)**](Syntropy_Security_HMS_Report_Final.pdf)<br>• [**Video Demonstration**](https://youtu.be/1Jg05Dsp1NA) |
+| Vulnerability | CWE | Severity | CVE ID | Status | Proof Artifacts |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Admin Authentication Bypass (SQLi)**<br>Endpoint: `/hospital/hms/admin/index.php` | CWE-89 | **Critical** | **CVE-2026-26495** | Assigned (Publication Requested) | [PDF Report (Page 7)](Syntropy_Security_HMS_Report_Final.pdf) |
+| **Broken Access Control (RBAC)**<br>Endpoint: `/hospital/hms/admin/` | CWE-284 | **Critical** | [**CVE-2025-70064**](https://www.cve.org/CVERecord?id=CVE-2025-70064) | Published | [Exploit Code](RBAC_Privilege_Escalation.txt) |
+| **Cross-Site Request Forgery (CSRF)**<br>Endpoint: `/hospital/hms/admin/add-doctor.php` | CWE-352 | **High** | [**CVE-2025-70062**](https://www.cve.org/CVERecord?id=CVE-2025-70062) | Published | [Exploit Code](CSRF_Add_Doctor.txt) / [Video PoC](https://youtu.be/jP3iIFMMA_0) |
+| **Insecure Direct Object Reference (IDOR)**<br>Endpoint: `/hospital/hms/view-medhistory.php` (`viewid`) | CWE-639 | **High** | [**CVE-2025-70063**](https://www.cve.org/CVERecord?id=CVE-2025-70063) | Published | [PDF Report (Page 2)](Syntropy_Security_HMS_Report_Final.pdf) / [Video PoC](https://youtu.be/Zmdcmx_cXH0) |
+| **Stored Cross-Site Scripting (XSS)**<br>Component: User Profile (`Patient Name` field) | CWE-79 | **High** | **CVE-2026-26497** | Assigned (Publication Requested) | [PDF Report (Page 6)](Syntropy_Security_HMS_Report_Final.pdf) / [Video PoC](https://youtu.be/1Jg05Dsp1NA) |
+| **Unauthenticated SQL Injection**<br>Endpoint: `/hospital/hms/get_doctor.php` (`specilizationid`) | CWE-89 | **Critical** | Duplicate of [CVE-2024-10170](https://www.cve.org/CVERecord?id=CVE-2024-10170) | Confirmed | [PDF Report (Page 2)](Syntropy_Security_HMS_Report_Final.pdf) / [Nuclei Template](phpgurukul-hms-sqli.yaml) |
 
 ## 3. Technical Analysis
-### 3.1 SQL Injection (CWE-89)
-The application fails to parameterize user input in critical authentication and data retrieval endpoints. Specifically, the `get_doctor.php` endpoint allows unauthenticated XPATH injection, and the administrative login portal allows tautology-based authentication bypass (`' OR '1'='1`).
 
-### 3.2 Broken Access Control (CWE-284 & CWE-639)
-The application relies on obscure URLs rather than session-based Role-Based Access Control (RBAC). Low-privileged users can access administrative views by forcibly browsing to the `/admin/` directory. Furthermore, the application fails to validate object ownership, allowing authenticated patients to iterate through the `viewid` parameter to access the medical history of other users (IDOR).
+### 3.1 SQL Injection (CWE-89) — `CVE-2026-26495`
+The administrative login portal (`/hospital/hms/admin/index.php`) concatenates user-supplied `username` and `password` values directly into SQL queries without parameterization. Tautology payloads (e.g., `admin' OR '1'='1`) bypass authentication completely and grant full administrative access. Separately, `/hospital/hms/get_doctor.php` (`specilizationid`, tracked under `CVE-2024-10170`) permits unauthenticated error-based XPATH injection for full database extraction.
 
-### 3.3 Client-Side Enforcement Failures (CWE-352 & CWE-79)
-The application lacks Anti-CSRF tokens on state-changing requests, allowing attackers to forge requests that create privileged accounts. Additionally, user input is stored and rendered without encoding, leading to Stored XSS that facilitates session hijacking.
+### 3.2 Broken Access Control & IDOR (CWE-284, CWE-639) — `CVE-2025-70064`, `CVE-2025-70063`
+Administrative endpoints under `/hospital/hms/admin/` check only for an active session rather than verifying an `admin` role, allowing any self-registered patient to access administrative dashboards via forced browsing (`CVE-2025-70064`). In `/hospital/hms/view-medhistory.php`, the `viewid` parameter is queried without verifying ownership against `$_SESSION['id']`, allowing authenticated patients to enumerate and read other patients' medical histories (`CVE-2025-70063`).
+
+### 3.3 Client-Side & Request Integrity Failures (CWE-352, CWE-79) — `CVE-2025-70062`, `CVE-2026-26497`
+The Add Doctor workflow (`/hospital/hms/admin/add-doctor.php`) lacks anti-CSRF tokens, enabling remote attackers to force an authenticated administrator into creating rogue Doctor accounts (`CVE-2025-70062`). In the User Profile module, the `Patient Name` field stores unsanitized input that executes arbitrary JavaScript in the Doctor Dashboard and Admin Panel, enabling session hijacking (`CVE-2026-26497`).
 
 ## 4. Remediation Recommendations
-The vendor has not released a patch at the time of this disclosure. Administrators are advised to:
-1.  **Network Isolation:** Restrict access to the administrative panel to trusted IP addresses only.
-2.  **Web Application Firewall (WAF):** Deploy rules to block common SQL injection patterns (e.g., `UNION SELECT`, `OR 1=1`) and XSS payloads (`<script>`, `javascript:`).
-3.  **Code Revision:**
-    * Implement Prepared Statements (PDO) for all database queries.
-    * Enforce `session_start()` and role verification checks at the top of every PHP file in the `/admin/` directory.
-    * Implement anti-CSRF tokens on all POST forms.
+No official vendor patch is available. Operators running this codebase should:
+1. **Isolate the administrative surface:** Restrict `/hospital/hms/admin/` to trusted internal networks or VPN access.
+2. **Parameterize all SQL queries:** Replace concatenated `mysqli_query()` calls with PDO or `mysqli_prepare()` bound parameters.
+3. **Enforce server-side authorization:** Verify both `$_SESSION['role'] === 'admin'` on every administrative script and record ownership (`row['UserID'] === $_SESSION['id']`) on patient medical history queries.
+4. **Harden state-changing and output paths:** Implement per-session CSRF tokens on all POST forms and context-appropriate HTML output encoding (`htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`) on user-controlled fields.
 
-## 5. Credits
-**Research & Discovery:** Sankalp Devidas Hanwate
-**Organization:** Syntropy Security
-
----
-###  Citation & Reference
-**Permanent Link:** [Packet Storm Security Advisory](https://packetstorm.news/files/id/213711)
-
-**Researcher:** Sankalp Devidas Hanwate (Syntropy Security)
-
-**License:** Educational Use / Responsible Disclosure
-
-*To leverage this research for penetration testing or security training, please link back to this repository.*
+## 5. Credits & References
+- **Research & Discovery:** Sankalp Devidas Hanwate (Syntropy Security)
+- **Packet Storm Advisory:** [https://packetstorm.news/files/id/213711](https://packetstorm.news/files/id/213711)
+- **Published NVD Records:** [CVE-2025-70062](https://nvd.nist.gov/vuln/detail/CVE-2025-70062) | [CVE-2025-70063](https://nvd.nist.gov/vuln/detail/CVE-2025-70063) | [CVE-2025-70064](https://nvd.nist.gov/vuln/detail/CVE-2025-70064)
+- **License:** Educational Use / Responsible Disclosure
